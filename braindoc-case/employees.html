@@ -1,0 +1,55 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Braindoc — управление сотрудниками</title><style>body{margin:0;background:#fff;font-family:Arial,sans-serif}.employee-stage{max-width:1516px;margin:auto}.demo-note{padding:10px 24px;color:#65718a;font:13px Arial;border-bottom:1px solid #e3e9f2}
+.archive-stage,.hero .archive-stage,.docshow .archive-stage,#docs .docshow .archive-stage,.risk-visuals .archive-stage{aspect-ratio:auto;overflow:visible}
+.archive-stage img,.hero .archive-stage img,.docshow .archive-stage img,#docs .docshow .archive-stage img{width:100%;height:auto;object-fit:contain;display:block}
+.hero-art .mock{transform:none}
+.mock-origin{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.mock-origin a{color:#315bdc;text-decoration:underline;text-underline-offset:3px;font-weight:550}
+#docs .docshow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#docs .secondary{width:100%;max-width:none}
+.employee-stage{container-type:inline-size;background:#fff}
+.employee-ui{font:400 1.06cqw/1.45 Arial,sans-serif;color:#333b48;padding:2.6cqw 2.6cqw 2.3cqw;background:#fff;min-height:68cqw;letter-spacing:0}
+.employee-ui *{box-sizing:border-box}
+.employee-ui .eu-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:3.2cqw}
+.eu-brand{display:flex;align-items:center;gap:.6cqw;font-size:1.75cqw;font-weight:700}
+.eu-logo{width:3.2cqw;height:3.2cqw;display:grid;place-items:center;background:#0560ff;color:#fff;border-radius:.5cqw;font-size:2.5cqw;font-weight:bold;box-shadow:inset -.45cqw 0 #0048cb;position:relative;overflow:hidden}
+.eu-logo:after{content:"";position:absolute;width:1.7cqw;height:1.7cqw;bottom:-.8cqw;left:-.25cqw;background:#39d18a;transform:rotate(45deg)}
+.eu-account{display:flex;align-items:center;gap:.7cqw;font-size:1.2cqw}
+.eu-avatar{border-radius:50%;background:#a6b6d5;color:#334053;display:inline-grid;place-items:center;width:2.6cqw;height:2.6cqw;font-weight:600}
+.eu-layout{display:grid;grid-template-columns:22.6% 1fr;gap:1.2cqw;align-items:stretch}
+.eu-side{display:flex;flex-direction:column;min-height:57cqw}
+.eu-switch{display:flex;align-items:end;margin-right:1.6cqw}
+.eu-switch span{background:#d6e4fc;padding:1.7cqw 1.2cqw;border-radius:1.8cqw 1.8cqw 0 0;color:#566173}
+.eu-switch b{background:#eaf1fd;border-radius:1.8cqw 1.8cqw 0 0;padding:1.8cqw;flex:1}
+.eu-menu{background:#eaf1fd;border-radius:0 1.8cqw 1.8cqw 1.8cqw;flex:1;padding:1.5cqw 1.8cqw}
+.eu-menu div{display:flex;gap:.8cqw;align-items:center;padding:.6cqw .35cqw;margin:.85cqw 0}
+.eu-menu div span{width:1.6cqw;text-align:center;font-size:1.5cqw}
+.eu-menu .eu-selected{background:#fff;border-radius:.65cqw;color:#273344}
+.eu-selected span{color:#0060ff}
+.eu-menu hr{border:0;border-top:1px solid #c2d5ff;margin:1.7cqw .3cqw}
+.eu-company{display:flex;align-items:center;gap:.9cqw;width:fit-content;border:1px solid #e2eaff;border-bottom:0;border-radius:1.9cqw 1.9cqw 0 0;padding:.75cqw 1.3cqw;min-width:23cqw;height:5.8cqw}
+.eu-company strong{font-size:1.35cqw}
+.eu-company small{display:block;font-size:1.13cqw;margin-top:.35cqw}
+.eu-company small span{background:#f1f6fc;color:#4768a0;padding:.35cqw .85cqw;border-radius:2cqw;margin-left:.75cqw}
+.eu-panel{border:1px solid #e2eaff;border-radius:0 2cqw 2cqw 2cqw;min-height:51cqw;padding:2.1cqw;position:relative}
+.eu-panel h4{font-size:1.45cqw;margin:0;font-weight:650}
+.eu-heading{display:flex;justify-content:space-between;align-items:center;gap:1cqw}
+.eu-button{white-space:nowrap;background:#0560ff;color:white;border-radius:2cqw;padding:.65cqw 1.05cqw;font-size:1.02cqw}
+.eu-tabs{display:flex;gap:2.4cqw;border-bottom:1px solid #e1e6ee;margin:1.55cqw 0;color:#65718a}
+.eu-tabs span{padding:.4cqw 0 .9cqw}
+.eu-tabs .eu-active{color:#303946;border-bottom:1px solid #303946}
+.eu-table{width:100%;border-collapse:collapse;text-align:left;font-size:1.02cqw;line-height:1.4}
+.eu-table th{font-weight:400;color:#69748a;background:#f5f8fd;text-align:left}
+.eu-table td,.eu-table th{padding:.85cqw .6cqw;border-bottom:1px solid #e7edf5;vertical-align:middle}
+.eu-table td small{display:block;color:#7d8697;font-size:.87cqw}
+.eu-table .eu-current{background:#f2f6ff}
+.eu-state{font-size:.9cqw;color:#398864}
+.eu-card{margin-top:1.8cqw;border:1px solid #9bb8ff;border-radius:1.2cqw;padding:1.3cqw 1.5cqw}
+.eu-card h5{font-size:1.24cqw;margin:0 0 .4cqw;font-weight:650}
+.eu-card p{font-size:.96cqw;color:#64708a;margin:0 0 1.1cqw}
+.eu-perms{display:grid;grid-template-columns:1fr 1fr;gap:.75cqw 1.4cqw;font-size:1.02cqw}
+.eu-perms b{display:inline-block;color:#0560ff;font-size:1.15cqw;width:1.3cqw}
+.eu-perms .off{color:#a1adbe}
+.eu-footer{position:absolute;bottom:0;left:0;right:0;padding:.8cqw 1.8cqw;background:#f4f7fc;color:#8290aa;font-size:.86cqw;text-align:right;border-radius:0 0 2cqw 2cqw}
+@media(min-width:721px){.product{grid-template-columns:minmax(240px,.65fr) minmax(0,1.5fr);gap:42px}}
+@media(max-width:720px){#docs .docshow{grid-template-columns:1fr}.mock-origin{font-size:11px}}
+</style><div class="demo-note">Демонстрационный интерфейс · тестовые данные</div><div class="employee-stage"><div class="employee-ui"><div class="eu-top"><div class="eu-brand"><span class="eu-logo">Б</span>Брейндок</div><div class="eu-account">☏　ⓘ　♧　<span class="eu-avatar">И</span><strong>Привет, Иван</strong>　⌄</div></div><div class="eu-layout"><aside class="eu-side"><div class="eu-switch"><b>Заказчик</b><span>Исполнитель</span></div><div class="eu-menu"><div><span>▦</span>Главная</div><div><span>▣</span>Проекты</div><div><span>▤</span>Задачи</div><div><span>♧</span>Исполнители</div><div><span>▧</span>Документы</div><hr><div class="eu-selected"><span>⚙</span>Настройки　›</div></div></aside><main><div class="eu-company"><span class="eu-avatar"></span><div><strong>ООО "Ромашка"</strong><small>50 000,00 ₽ <span>Пополнить</span></small></div></div><div class="eu-panel"><div class="eu-heading"><h4>Настройки компании</h4><span class="eu-button">Пригласить сотрудника</span></div><div class="eu-tabs"><span>Общие сведения</span><span class="eu-active">Сотрудники</span><span>Доверенности</span><span>Лицензии</span></div><table class="eu-table"><thead><tr><th>Сотрудник</th><th>Роль</th><th>Полномочия</th><th>Лицензия</th><th></th></tr></thead><tbody><tr><td><strong>Иван Петров</strong><small>ivan@example.com</small></td><td>Руководитель</td><td>Все полномочия</td><td><span class="eu-state">Активна</span></td><td>⋮</td></tr><tr class="eu-current"><td><strong>Мария Соколова</strong><small>maria@example.com</small></td><td>Сотрудник</td><td>Договоры, задачи</td><td><span class="eu-state">Активна</span></td><td>⋮</td></tr><tr><td><strong>Алексей Морозов</strong><small>alexey@example.com</small></td><td>Сотрудник</td><td>Платежи</td><td><span class="eu-state">Активна</span></td><td>⋮</td></tr><tr><td><strong>Елена Волкова</strong><small>elena@example.com</small></td><td>Сотрудник</td><td>Документы</td><td><span class="eu-state">Активна</span></td><td>⋮</td></tr></tbody></table><div class="eu-card"><h5>Мария Соколова · полномочия</h5><p>Внутренняя доверенность № 04 · действует до 31.12.2025</p><div class="eu-perms"><div><b>☑</b> Создание и подписание договоров</div><div><b>☑</b> Управление заданиями</div><div><b>☑</b> Приёмка результатов работ</div><div><b class="off">☐</b> Проведение выплат</div><div><b class="off">☐</b> Управление лицензиями</div><div><b class="off">☐</b> Управление сотрудниками</div></div></div><div class="eu-footer">© 2024 ООО «Брейндок»</div></div></main></div></div></div></html>

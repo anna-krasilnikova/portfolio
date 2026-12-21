@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>TrekMe — кейс разработки</title>
+<meta name="description" content="Кейс мобильного сервиса поиска компании для путешествий, походов и активного отдыха."/>
+<style>
+:root{--paper:#fafafa;--white:#fff;--ink:#25242b;--secondary:#62616a;--graphite:#34313e;--dark:#24212c;--orange:#ff833b;--pale:#f5f3f1;--line:#e5e1df;--space:clamp(66px,8vw,120px);--radius:23px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.62 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}h1,h2,h3,p,figure{margin:0}h1,h2,h3{letter-spacing:-.035em;line-height:1.1}h1{font-weight:650;font-size:clamp(59px,9vw,132px);letter-spacing:-.075em}h2{font-weight:650;font-size:clamp(36px,4.7vw,68px);max-width:1050px}h3{font-size:clamp(20px,2vw,27px);font-weight:650}p{color:var(--secondary)}.wrap{max-width:1320px;width:calc(100% - 112px);margin:auto}header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:8}.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:30px}.wordmark{font-weight:800;letter-spacing:-.085em;font-size:28px;line-height:1}.wordmark span{color:#ed732b}.nav nav{display:flex;gap:24px;font-size:14px;color:var(--secondary)}.nav nav a:hover,.nav nav a:focus-visible{color:var(--ink);text-decoration:underline;text-underline-offset:5px}.site-link{font-size:14px;font-weight:650;border:1px solid var(--line);padding:8px 14px;border-radius:50px;white-space:nowrap}
+section{padding:var(--space) 0}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;margin-bottom:22px;color:#ac4818}.lead{font-size:clamp(19px,2vw,25px);max-width:840px;line-height:1.47;margin-top:23px}.head{margin-bottom:44px}.hero{background:var(--dark);color:#fffaf7;padding-top:76px;padding-bottom:72px;overflow:hidden}.hero .eyebrow,.dark .eyebrow{color:var(--orange)}.hero .lead,.dark .lead,.dark p,.hero p{color:#d6d2d8}.hero h1{color:#ffffff}.hero h1 em{font-style:normal;color:var(--orange)}.hero .lead{max-width:650px}.hero-content{display:grid;grid-template-columns:1fr .82fr;gap:36px;align-items:center}.hero h1 small{display:block;font-size:clamp(29px,4.5vw,62px);font-weight:550;line-height:1.1;letter-spacing:-.045em;margin-top:18px}.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}.cta{display:inline-flex;gap:12px;align-items:center;background:var(--orange);color:var(--dark);border-radius:100px;font-weight:650;padding:13px 21px}.hero .device{background:#393440;border-color:#655966;color:#dce6da;box-shadow:0 24px 50px #0004}.hero .device .screen{background:#423b48;border-color:#6d606f}.hero .slot-name,.dark .slot-name{color:#f5e6dd}.hero .slot-format,.dark .slot-format{color:#c5b7bb}.hero-phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:center}.hero-phones figure:first-child{transform:translateY(20px)}.hero-phones figure:last-child{transform:translateY(-20px)}.hero .caption{color:#c9bcc3}.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #514854;margin-top:64px;padding-top:26px;gap:22px}.facts span{display:block;color:#b5aab4;font-size:13px}.facts strong{display:block;font-size:20px;font-weight:600;margin-bottom:5px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,78px);align-items:start}.split.align-center{align-items:center}.split .lead{margin-top:18px}.section-soft{background:var(--pale)}.section-white{background:var(--white)}.dark{background:var(--dark);color:#faf8fa}.dark h2 em,.hero h1 em{color:var(--orange);font-style:normal}.dark h3{color:#faf8fa}.note{font-size:14px;line-height:1.5}.block-list{margin-top:31px;display:grid;gap:0}.feature{padding:22px 0;border-top:1px solid var(--line)}.feature h3{font-size:22px;margin-bottom:9px}.feature p{font-size:16px}.dark .feature{border-color:#5e515e}.trip-step{font-weight:650;color:var(--graphite);font-size:16px;display:flex;align-items:center;gap:10px}
+.phone-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px;max-width:1000px;margin:0 auto;align-items:start}.phone-grid.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:680px;margin:0 auto;width:100%}.device{position:relative;max-width:270px;margin:auto;width:100%;border:1px solid #bcb4b5;border-radius:clamp(22px,3vw,42px);padding:8px;background:#fff;box-shadow:0 12px 28px #29232c16;aspect-ratio:9/19.5}.screen{position:relative;display:flex;width:100%;height:100%;min-height:0;overflow:hidden;border:1px dashed #d3cbc7;border-radius:clamp(16px,2.6vw,34px);background:#f8f5f3;color:#726769;align-items:center;justify-content:center;text-align:center;cursor:pointer}.screen img,.wide-slot img,.screen video{display:none;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}.slot-copy{pointer-events:none;padding:18px 8px;display:grid;place-items:center;gap:9px}.slot-name{color:#5b5156;font-weight:600;line-height:1.25;font-size:clamp(13px,1.3vw,16px)}.slot-format{font-size:11px;color:#81787a;line-height:1.3;max-width:100%;overflow-wrap:anywhere}.slot.has-image{border:0;background:none}.slot.has-image img,.slot.has-image video{display:block}.slot.has-image .slot-copy{display:none}.slot:focus-visible{outline:3px solid #ff833b;outline-offset:4px}.slot.drag{outline:3px solid #ff833b;outline-offset:2px}.caption{text-align:center;font-size:13px;line-height:1.38;font-weight:550;margin-top:15px;color:#655d63}.device.full{border:0;padding:0;background:none;box-shadow:none;aspect-ratio:706/1494;overflow:hidden;border-radius:16.15%/7.66%}.device.full .screen{border:0;border-radius:inherit;background:none;cursor:default;overflow:hidden}.device.full .screen video{width:calc(100% * 722 / 706);height:calc(100% * 1504 / 1494);left:calc(-100% * 8 / 706);top:calc(-100% * 8 / 1494);right:auto;bottom:auto;object-fit:fill}.dark .device{background:#393440;border-color:#675b68}.dark .screen{background:#423b48;border-color:#6d606f}.dark .caption{color:#cdbec4}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:50px}.step{padding:22px 22px 0 0}.step:not(:first-child){padding-left:23px;border-left:1px solid var(--line)}.step h3{font-size:21px;margin-bottom:10px}.step p{font-size:15px}.step-icon{display:inline-block;font-size:23px;color:#e87029;margin-bottom:14px;font-weight:650}.explain{margin-top:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.explain>div,.card{padding:26px;border-radius:var(--radius);border:1px solid var(--line);background:var(--white)}.explain h3,.card h3{font-size:22px;margin-bottom:10px}.match{padding:34px;background:#ffefe4;border-radius:var(--radius);display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:30px}.match h3{font-size:27px}.match p{margin-top:10px}.match strong{font-size:clamp(36px,4vw,61px);font-weight:650;letter-spacing:-.06em;line-height:1}.bars{display:grid;gap:14px}.bar-line{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;gap:12px}.bar{height:8px;background:#f2d4c3;border-radius:20px;margin-top:6px;overflow:hidden}.bar i{height:100%;display:block;background:var(--graphite);border-radius:20px}.example-label{font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.07em;color:#a05a37;margin-bottom:11px}
+.wide-slot{position:relative;border:1px dashed #d3cbc7;aspect-ratio:16/10;background:#f8f4f1;border-radius:18px;display:grid;place-items:center;overflow:hidden;padding:16px;cursor:pointer}.wide-slot .slot-copy{text-align:center}.wide-slot.has-image{border-radius:18px}
+.wide-slot.scroll{overflow-y:auto;cursor:default}
+.wide-slot.scroll.has-image{display:block;padding:0;border:1px solid var(--line);scrollbar-gutter:stable;scrollbar-width:thin}
+.wide-slot.scroll.has-image img{position:static;width:100%;height:auto;object-fit:initial}.twin-wide{display:grid;grid-template-columns:1fr 1fr;gap:24px}.twin-wide .caption{text-align:left}.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;margin:35px 0 27px;gap:14px}.flow .node{min-height:139px;border:1px solid #68596a;background:#35303d;padding:23px 21px;border-radius:20px;display:flex;flex-direction:column;justify-content:center}.flow .node h3{font-size:22px;margin-bottom:9px}.flow .node p{font-size:14px;line-height:1.45;color:#d2c6cd}.arrow{font-size:28px;color:var(--orange)}.node small{font-size:12px;color:var(--orange);font-weight:600}.chat-grid{display:grid;grid-template-columns:1fr .8fr;gap:75px;align-items:center}.dark .explain>div{background:#322e39;border-color:#514854}.card p{font-size:16px}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:36px}.checks{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}.checks li{display:flex;gap:10px;color:var(--secondary);align-items:baseline}.checks li:before{content:"✓";color:#d66a28;font-weight:700}.dark .checks li{color:#d5ccd4}.tiny{font-size:13px;color:var(--secondary);margin-top:15px}
+.sys{margin-top:42px;display:grid;grid-template-columns:.82fr 40px 1.15fr 40px 1.15fr;gap:12px;align-items:center}.sys-card{background:white;border:1px solid var(--line);border-radius:18px;padding:23px}.sys-card h3{font-size:22px;margin-bottom:7px}.sys-card p{font-size:14px;line-height:1.5}.sys-arrow{text-align:center;color:#e87029;font-size:27px;font-weight:bold}.sys-services{display:grid;gap:10px}.sys-services .sys-card{padding:14px 20px}.sys-services h3{font-size:17px;letter-spacing:-.02em;margin:0}.sys-services p{font-size:13px}.stack{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:36px}.stack>div{padding:25px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}.stack h3{font-size:14px;color:#a35d3a;margin-bottom:13px;letter-spacing:0;font-weight:600}.stack strong{font-size:21px;font-weight:650;line-height:1.35;display:block}.stack p{font-size:14px;margin-top:8px}.result{background:var(--dark)}.result .split{align-items:center}.result .eyebrow{color:var(--orange)}.result .lead{color:#d6d2d8}.status{display:grid;gap:12px}.status>div{border-bottom:1px solid #514854;padding:13px 0}.status strong{font-size:19px}.status p{font-size:15px;margin-top:5px}.footer{padding:40px 0;font-size:13px;color:#6d6469}.foot{display:flex;justify-content:space-between;align-items:center;gap:20px}.foot a:hover{text-decoration:underline}.icon-token{font-size:13px;font-weight:650;text-transform:uppercase;letter-spacing:.06em;color:#a85d30}
+@media(max-width:920px){.wrap{width:calc(100% - 62px)}.nav nav{gap:14px}.hero-content{grid-template-columns:1fr 1fr;gap:24px}.hero-phones{gap:12px}.phone-grid{gap:20px}.chat-grid{gap:40px}.steps{grid-template-columns:1fr 1fr}.step{border-bottom:1px solid var(--line);padding:20px!important}.step:nth-child(odd){padding-left:0!important;border-left:0}.stack{grid-template-columns:repeat(2,1fr)}.sys{grid-template-columns:1fr 28px 1fr}.sys-services{grid-column:1/-1;grid-template-columns:repeat(3,1fr)}.sys>.sys-arrow:nth-child(4){grid-column:1/-1;transform:rotate(90deg);height:30px}.flow{gap:8px}.flow .node{padding:15px}.flow .node h3{font-size:18px}}
+@media(max-width:650px){.wrap{width:calc(100% - 36px)}.nav{height:58px}.nav nav{display:none}.site-link{font-size:12px}.hero{padding-top:55px;padding-bottom:44px}.hero-content,.split,.chat-grid{grid-template-columns:1fr;gap:32px}.hero-phones{max-width:420px;margin:auto}.hero-phones figure:first-child,.hero-phones figure:last-child{transform:none}.hero h1{font-size:77px}.hero h1 small{font-size:38px}.facts{grid-template-columns:1fr;gap:18px;margin-top:42px}.facts strong{font-size:17px}.facts>div{border-bottom:1px solid #514854;padding-bottom:14px}.facts>div:last-child{border:0}.head{margin-bottom:30px}.phone-grid{gap:25px;grid-template-columns:1fr;justify-items:center}.phone-grid>figure{width:100%;max-width:240px}.phone-grid.two{gap:15px;grid-template-columns:repeat(2,minmax(0,1fr))}.phone-grid.two>figure{max-width:none}.phone-grid.two .slot-format{display:none}.slot-name{font-size:11px}.device{padding:4px;border-radius:20px}.screen{border-radius:15px}.caption{font-size:11px;margin-top:9px}.phone-grid.two .device{max-width:208px}.slot-copy{gap:6px}.phone-grid:not(.two) .caption{font-size:13px}.phone-grid:not(.two) .slot-name{font-size:15px}.explain,.cards,.twin-wide{grid-template-columns:1fr;gap:12px}.card,.explain>div{padding:20px}.steps{margin-top:25px;grid-template-columns:1fr}.step{padding-left:0!important;border-left:0!important}.match{grid-template-columns:1fr;padding:22px}.flow{grid-template-columns:1fr}.flow .node{min-height:auto}.arrow{transform:rotate(90deg);text-align:center;line-height:1}.sys{grid-template-columns:1fr}.sys-arrow{transform:rotate(90deg)}.sys-services{grid-template-columns:1fr}.stack{grid-template-columns:1fr}.stack>div{padding:20px}.foot{align-items:flex-start;flex-direction:column}.wide-slot .slot-name{font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.device{aspect-ratio:auto;background:#302c36;border:1px solid #b8b1ba;border-radius:clamp(21px,3vw,41px);padding:6px;box-shadow:0 16px 36px #30213522}
+.device .screen{height:auto;aspect-ratio:591/1280;border-radius:clamp(16px,2.6vw,35px)}
+.device .screen.has-image{background:white}
+.hero .device,.dark .device{background:#15131a;border-color:#77717a}
+.hero .device .screen.has-image,.dark .device .screen.has-image{background:white}
+.phone-grid.single{grid-template-columns:1fr;justify-items:center}
+.phone-grid.single figure{width:min(100%,265px)}
+.cta{color:#241b1c}
+.site-link{border-color:#ded5cf}
+.hero .caption,.dark .caption{color:#ded4da}
+.hero .caption{display:none}
+@media(max-width:650px){.device{padding:4px;border-radius:21px}.device .screen{border-radius:16px}}
+.device.full{aspect-ratio:706/1494;padding:0;border:0;background:none;box-shadow:none;overflow:hidden;border-radius:16.15%/7.66%}
+.device.full .screen{height:100%;aspect-ratio:auto;border:0;border-radius:inherit;background:none;overflow:hidden}
+.device.full .screen video{width:calc(100% * 722 / 706);height:calc(100% * 1504 / 1494);left:calc(-100% * 8 / 706);top:calc(-100% * 8 / 1494);right:auto;bottom:auto;object-fit:fill}
+.match-chip{position:absolute;z-index:2;top:9%;right:-14%;display:inline-flex;align-items:center;gap:.35em;padding:.55em 1em;border-radius:999px;background:#fff;color:var(--orange);font-weight:600;font-size:clamp(13px,1.5vw,19px);line-height:1;white-space:nowrap;box-shadow:0 10px 26px #2a1a1029}
+.match-chip svg{width:1.15em;height:1.15em;fill:currentColor}
+@media(max-width:650px){.match-chip{right:-8%;font-size:11px}}
+.case-author{background:var(--pale);color:var(--ink);padding:clamp(64px,7vw,110px) clamp(26px,6vw,100px) 38px}
+.case-author-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);align-items:center;gap:clamp(32px,6vw,86px)}
+.case-author .author-photo{width:100%;max-width:380px;aspect-ratio:718/954;margin:0;border-radius:22px;overflow:hidden}
+.case-author .author-photo img{display:block;width:100%;height:100%;object-fit:contain}
+.case-author .author-profile{min-width:0;max-width:700px}
+.case-author .author-label{color:#ac4818;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
+.case-author .author-name{font-size:clamp(36px,4.4vw,64px);line-height:1.08;letter-spacing:-.045em;font-weight:700;margin:0}
+.case-author .author-name span{color:var(--orange)}
+.case-author .author-role{font-size:clamp(20px,1.75vw,25px);font-weight:700;color:#ac4818;letter-spacing:-.03em;margin:16px 0 12px}
+.case-author .author-bio{font-size:19px;line-height:1.6;color:var(--secondary);max-width:590px;margin:0}
+.case-author .author-experience{border-top:1px solid #e6d6cb;margin-top:24px;padding-top:20px}
+.case-author .author-experience p{font-size:16px;line-height:1.65;color:#6d6469;max-width:610px;margin:0}
+.case-author .author-contacts{margin-top:24px;padding-top:22px;border-top:1px solid #e6d6cb}
+.case-author .author-contacts h3{font-size:21px;letter-spacing:-.03em;margin:0 0 16px}
+.author-contact-items{display:flex;flex-wrap:wrap;gap:12px 16px}
+.author-contact{display:flex;align-items:center;gap:12px;min-width:0;padding:11px 15px 11px 11px;border:1px solid #ecdcd0;border-radius:13px;background:#ffffff88;text-decoration:none;transition:background .2s,border-color .2s}
+.author-contact:hover{background:#ffeadb;border-color:#f3b88f}
+.author-contact-icon{display:grid;place-items:center;flex-shrink:0;width:40px;height:40px;border-radius:10px;background:#ffeadb;color:#ac4818}
+.author-contact-icon svg{width:21px;height:21px}
+.author-contact-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.author-contact-copy small{font-size:13px;color:#7a6a63}
+.author-contact-copy strong{font-size:16px;line-height:1.3;font-weight:600;color:#4a2a1a;overflow-wrap:anywhere}
+.author-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #e6d6cb;margin:60px auto 0;max-width:1280px;padding-top:23px;padding-right:72px;padding-left:168px;color:#7a6a63;font-size:14px}
+.author-footer a:hover{text-decoration:underline}
+@media(min-width:821px) and (max-width:1100px){.case-author-inner{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:36px}}
+@media(max-width:820px){.case-author-inner{grid-template-columns:1fr;gap:30px}.case-author .author-photo{max-width:300px}.case-author .author-name{font-size:clamp(32px,6.5vw,50px)}.case-author .author-bio{font-size:17px}.author-footer{margin-top:35px;padding-left:0;padding-bottom:64px}}
+@media(max-width:450px){.author-contact-items{flex-direction:column;align-items:flex-start}.author-contact{max-width:100%}}
+#stack h2{margin-bottom:40px}
+.ops-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ops-grid article{background:#fff1e7;border:1px solid #f3dccb;border-radius:22px;padding:28px 30px;min-width:0;display:flex;flex-direction:column}
+.ops-grid article:nth-child(2),.ops-grid article:nth-child(3),.ops-grid article:nth-child(6){background:#f8ece4}
+.ops-icon{width:52px;height:52px;border-radius:15px;background:#ffc9a3;color:#8f3a10;display:grid;place-items:center;margin-bottom:19px}
+.ops-icon svg{width:28px;height:28px}
+.ops-grid h3{font-size:29px;font-weight:700;line-height:1.15;letter-spacing:-.045em;margin:0 0 12px;color:var(--ink)}
+.ops-grid p{font-size:17px;color:#66595a;line-height:1.58;margin:0 0 22px}
+.ops-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.ops-tags span{border:1px solid #edbf9f;border-radius:7px;padding:6px 10px;color:#8f3a10;font-size:13px;background:#ffffff4d}
+@media(max-width:800px){.ops-grid article{padding:23px}.ops-grid h3{font-size:25px}}
+@media(max-width:600px){.ops-grid{grid-template-columns:1fr}}
+.to-portfolio{position:fixed;left:24px;bottom:24px;z-index:20;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px 0 14px;border:1px solid #ffffff30;border-radius:999px;background:var(--dark);color:#fffaf7;font-size:14px;line-height:1;white-space:nowrap;box-shadow:0 10px 28px #0006;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease,visibility .2s ease,background .2s ease}
+.to-portfolio.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+.to-portfolio:hover{background:#34313e}
+.to-portfolio svg{width:18px;height:18px;flex:none}
+.to-top{position:fixed;right:24px;bottom:24px;z-index:20;display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid #ffffff30;border-radius:50%;background:var(--dark);color:#fffaf7;box-shadow:0 10px 28px #0006;cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease,visibility .2s ease}
+.to-top.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+.to-top svg{width:20px;height:20px}
+@media(max-width:800px){.to-portfolio{left:16px;bottom:16px;height:44px;padding:0 15px 0 12px;font-size:13px}.to-top{right:16px;bottom:16px;width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.to-portfolio,.to-top{transition:none}}
+
+#search .search-layout,#publish .publish-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
+#search .explain,#publish .explain{grid-template-columns:1fr;margin-top:0;gap:18px}
+#search .phone-grid.two,#publish .phone-grid.two{max-width:564px;margin:0 auto;align-items:start;gap:22px}
+@media(max-width:800px){#search .search-layout,#publish .publish-layout{grid-template-columns:1fr;gap:32px}#search .explain,#publish .explain{max-width:600px;width:100%;margin:0 auto}#search .phone-grid.two,#publish .phone-grid.two{max-width:564px}}
+@media(max-width:650px){#search .phone-grid.two,#publish .phone-grid.two{gap:15px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="wordmark" href="#top">Trek<span>Me</span></a><nav aria-label="Разделы"><a href="#product">Продукт</a><a href="#search">Поиск</a><a href="#stack">Инженерия</a><a href="#result">Результат</a></nav></div></header>
+<main id="top">
+<section class="hero"><div class="wrap"><div class="hero-content"><div><p class="eyebrow">Кейс разработки · TravelTech / Social</p><h1>Trek<em>Me</em><small>Путешествовать вместе</small></h1><p class="lead">Мобильный сервис для поиска попутчиков и компании для походов, поездок и активного отдыха.</p></div><div class="hero-phones" data-phones="cover-feed:Лента путешествий · демо|cover-trip:Карточка приключения · демо"></div></div><div class="facts"><div><strong>iOS · Android</strong><span>Мобильный клиент</span></div><div><strong>REST API · WebSocket</strong><span>Сервер и чат в реальном времени</span></div><div><strong>Лендинг · Модерация</strong><span>Система вокруг приложения</span></div></div></div></section>
+
+<section id="product"><div class="wrap"><div class="split"><div><p class="eyebrow">Продуктовая задача</p><h2>Компания под конкретное приключение</h2></div><p class="lead">Поиск попутчиков зависит от множества условий — места, времени, формата отдыха и того, насколько людям интересно провести время вместе. TrekMe объединяет публикацию планов, подбор подходящих путешествий и возможность договориться напрямую в чате.</p></div><div class="steps"><div class="step"><h3>Заполнить профиль</h3><p>Интересы, ценности и информация о себе.</p></div><div class="step"><h3>Найти приключение</h3><p>Лента, поиск по маршруту и планы поблизости.</p></div><div class="step"><h3>Познакомиться</h3><p>Карточка путешествия и профиль автора.</p></div><div class="step"><h3>Договориться</h3><p>Переписка в контексте выбранной поездки.</p></div></div></div></section>
+
+<section class="section-soft" id="search"><div class="wrap"><div class="head"><p class="eyebrow">Поиск путешествий</p><h2>От планов на выходные до маршрута через несколько городов</h2><p class="lead">Гибкая поисковая модель учитывает и конкретную поездку, и желание найти компанию для отдыха рядом.</p></div><div class="search-layout"><div class="explain"><div><h3>Поиск по маршруту</h3><p>Точки маршрута геокодируются при сохранении путешествия. При поиске учитываются направление движения, города и страны, пересечения дат и длительность.</p></div><div><h3>Приключения рядом</h3><p>Геолокация помогает находить локальные активности в радиусе 100 км. Учитывается и протяжённость маршрута, чтобы в выдачу попадали действительно близкие планы.</p></div></div><div class="phone-grid two" data-phones="feed:Приключения рядом|search:Фильтры поиска"></div></div></div></section>
+
+<section class="section-white" id="matching"><div class="wrap split align-center"><div><p class="eyebrow">Профиль и совпадения</p><h2>Найти людей со схожими интересами</h2><p class="lead">Профиль дополняет маршрут человеческим контекстом. Интересы и ценности помогают понять, насколько близки подход к путешествиям и увлечения потенциального попутчика.</p><div class="block-list"><div class="feature"><h3>Персональный профиль</h3><p>Фотографии, биография, интересы и ценности формируются в пошаговом мастере регистрации.</p></div><div class="feature"><h3>Процент совпадения</h3><p>Сервер сравнивает наборы интересов и ценностей с профилем автора и возвращает показатель совпадения. В карточках путешествий он показывается при результате выше 30%.</p></div></div></div><div class="phone-grid two" data-phones="profile-values:Выбор интересов|profile-user:Совпадения в профиле"></div></div></section>
+
+<section id="publish"><div class="wrap"><div class="head"><p class="eyebrow">Пользовательский контент</p><h2>Создать своё приключение</h2><p class="lead">Пошаговое создание путешествия помогает структурировать планы, сформировать маршрут и найти попутчиков с подходящими интересами.</p></div><div class="publish-layout"><div class="explain"><div><h3>Разные форматы путешествий</h3><p>Маршрут с несколькими точками или активность в одном месте, конкретные даты или гибкая длительность, выбранные активности и предпочтения по компании.</p></div><div><h3>Жизненный цикл публикации</h3><p>Автор управляет своими путешествиями. Прошедшие планы автоматически архивируются, а архивную карточку можно вернуть в ленту с новыми датами.</p></div></div><div class="phone-grid two" data-phones="trip-route:Точки маршрута|trip-detail:Предпросмотр путешествия"></div></div></div></section>
+
+
+
+<style>
+#chats, #chats * { box-sizing: border-box; }
+#chats { padding: clamp(66px,8vw,120px) 0; background: #f5f3f1; color: #25242b; font: 16px/1.62 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; }
+#chats .wrap { max-width:1320px; width:calc(100% - 112px); margin:0 auto; }
+#chats h2,#chats h3,#chats p,#chats figure { margin:0; }
+#chats .head { margin-bottom:44px; }
+#chats .eyebrow { font-size:12px; font-weight:700; letter-spacing:.11em; text-transform:uppercase; margin-bottom:22px; color:#ac4818; }
+#chats h2 { font-size:clamp(36px,4.7vw,68px); font-weight:650; line-height:1.1; letter-spacing:-.035em; max-width:1050px; }
+#chats .lead { font-size:clamp(19px,2vw,25px); max-width:840px; line-height:1.47; margin-top:23px; color:#62616a; }
+#chats .phone-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:38px; max-width:1000px; margin:0 auto; align-items:start; }
+#chats .device { position:relative; max-width:270px; width:100%; margin:auto; padding:6px; border:1px solid #b8b1ba; border-radius:clamp(21px,3vw,41px); background:#302c36; box-shadow:0 16px 36px #30213522; aspect-ratio:auto; }
+#chats .screen { position:relative; display:block; width:100%; height:auto; aspect-ratio:591/1280; overflow:hidden; border:0; border-radius:clamp(16px,2.6vw,35px); background:white; }
+#chats .screen img { display:block; position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+#chats .caption { text-align:center; font-size:13px; line-height:1.38; font-weight:550; margin-top:15px; color:#655d63; }
+#chats .explain { margin-top:36px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+#chats .explain>div { padding:26px; border-radius:23px; border:1px solid #e5e1df; background:white; }
+#chats .explain h3 { font-size:22px; font-weight:650; line-height:1.1; letter-spacing:-.035em; margin-bottom:10px; }
+#chats .explain p { color:#62616a; line-height:1.62; }
+@media(max-width:920px) { #chats .wrap { width:calc(100% - 62px); } #chats .phone-grid { gap:20px; } }
+@media(max-width:800px) { #chats .explain { grid-template-columns:1fr; } }
+@media(max-width:650px) { #chats .wrap { width:calc(100% - 36px); } #chats .head { margin-bottom:30px; } #chats .phone-grid { grid-template-columns:1fr; gap:25px; justify-items:center; } #chats .phone-grid>figure { width:100%; max-width:240px; } #chats .device { padding:4px; border-radius:21px; } #chats .screen { border-radius:16px; } #chats .caption { margin-top:9px; } #chats .explain { gap:12px; } #chats .explain>div { padding:20px; } }
+</style>
+
+<section class="section-soft" id="chats">
+<div class="wrap">
+<div class="head">
+<p class="eyebrow">Возможности платформы</p>
+<h2>Вход, общение и безопасность</h2>
+<p class="lead">Единый аккаунт, общение между путешественниками и инструменты управления приватностью профиля.</p>
+</div>
+<div class="phone-grid">
+  <figure>
+    <div class="device">
+<div class="screen has-image"><img src="assets/auth-login.jpg" alt="Авторизация" loading="lazy" width="591" height="1280">
+</div>
+</div>
+    <figcaption class="caption">Авторизация</figcaption>
+  </figure>
+  <figure>
+    <div class="device">
+<div class="screen has-image"><img src="assets/chat-detail-demo.png" alt="Переписка · демо" loading="lazy" width="591" height="1280">
+</div>
+</div>
+    <figcaption class="caption">Переписка · демо</figcaption>
+  </figure>
+  <figure>
+    <div class="device">
+<div class="screen has-image"><img src="assets/privacy-demo.png" alt="Блокировка и жалоба · демо" loading="lazy" width="591" height="1280">
+</div>
+</div>
+    <figcaption class="caption">Блокировка и жалоба · демо</figcaption>
+  </figure>
+</div>
+<div class="explain">
+<div>
+<h3>Мультипровайдерная авторизация</h3>
+<p>Вход через Apple, Google, VK ID и email. Несколько способов входа можно привязать к одному аккаунту и управлять ими в настройках профиля.</p>
+</div>
+<div>
+<h3>Встроенный мессенджер</h3>
+<p>Общение в контексте путешествия: сообщения и фотографии, обмен данными в реальном времени и синхронизация статусов через Socket.IO.</p>
+</div>
+<div>
+<h3>Приватность и модерация</h3>
+<p>Блокировка пользователей, скрытие профиля из выдачи и жалобы на аккаунты и публикации. Жалобы поступают в поддержку, а модератор управляет публикациями и аккаунтами через админ-панель.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section-white" id="operations"><div class="wrap"><div class="head"><p class="eyebrow">Инструменты продукта</p><h2>Лендинг и внутренняя модерация</h2><p class="lead">Экосистема включает публичную страницу продукта и рабочий инструмент для управления пользовательским контентом.</p></div><div class="twin-wide" data-wide="landing:Публичный лендинг TrekMe|admin:Интерфейс модератора"></div><div class="explain"><div><h3>Публичный сайт</h3><p>Описание продукта, переход к скачиванию, условия использования, политика конфиденциальности и стандарты безопасности детей.</p></div><div><h3>Кабинет модератора</h3><p>Управление путешествиями и пользователями, бан и разбан, работа со справочником активностей. HTML-интерфейс обслуживается сервером.</p></div></div></div></section>
+
+<section id="stack"><div class="wrap"><p class="eyebrow">Техническая реализация</p><h2>Архитектура и технологии</h2><div class="ops-grid"><article><div class="ops-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><h3>Кроссплатформенная разработка</h3><p>Единая кодовая база для iOS и Android сокращает затраты на разработку и сопровождение двух платформ, позволяя развивать продукт одновременно для обеих операционных систем.</p><div class="ops-tags"><span>React Native</span><span>Expo</span><span>TypeScript</span></div></article><article><div class="ops-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></div><h3>Серверная архитектура</h3><p>Модульная структура бэкенда разделяет бизнес-логику по функциональным областям и позволяет развивать отдельные компоненты системы без переработки всей платформы.</p><div class="ops-tags"><span>NestJS</span><span>Prisma</span><span>PostgreSQL</span></div></article><article><div class="ops-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></div><h3>Геолокация и маршруты</h3><p>Автоматическое определение координат населённых пунктов, обработка географических данных и поиск путешествий с учётом направления движения и расположения пользователя.</p><div class="ops-tags"><span>Yandex Geocoder</span><span>Yandex Suggest</span></div></article><article><div class="ops-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div><h3>Управление данными</h3><p>Кэширование запросов сокращает количество обращений к серверу и повышает отзывчивость интерфейса. Данные синхронизируются при возвращении пользователя в приложение.</p><div class="ops-tags"><span>TanStack Query</span><span>Zustand</span></div></article><article><div class="ops-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></div><h3>Коммуникация в реальном времени</h3><p>Мгновенный обмен сообщениями, синхронизация статусов и доставка уведомлений с учётом фонового режима приложения и нестабильного интернет-соединения.</p><div class="ops-tags"><span>Socket.IO</span><span>Expo Push</span><span>Swift</span></div></article><article><div class="ops-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 .5-9 6 6 0 0 0-11.6 1.5A4 4 0 0 0 7 19Z"/></svg></div><h3>Инфраструктура и развёртывание</h3><p>Серверная инфраструктура, отдельное объектное хранилище фотографий и инструменты сборки мобильных приложений для выпуска обновлений.</p><div class="ops-tags"><span>VPS</span><span>Nginx</span><span>S3</span><span>EAS</span></div></article></div></div></section>
+
+<section class="result dark" id="result"><div class="wrap split"><div><p class="eyebrow">Результат</p><h2>От концепции до запуска продукта</h2><p class="lead">В результате разработки создана социальная платформа для самостоятельных путешественников, объединяющая поиск попутчиков, планирование маршрутов и коммуникацию в рамках единого продукта.</p></div><div class="status"><div><strong>Публикация приложений</strong><p>Подготовлены релизные сборки iOS и Android, оформлены страницы в App Store и Google Play, заполнены обязательные декларации и выполнены требования площадок. Пройдена модерация, устранены замечания по результатам ревью. Приложения успешно опубликованы.</p></div><div><strong>Масштабируемая архитектура</strong><p>Серверная часть спроектирована с учётом дальнейшего развития функциональности, роста аудитории и подключения новых сервисов.</p></div><div><strong>Инструменты управления продуктом</strong><p>Публичный лендинг, административная панель и инструменты модерации обеспечивают продвижение продукта и управление платформой после запуска.</p></div></div></div></section>
+<section class="case-author" id="author" aria-labelledby="author-title">
+<div class="case-author-inner">
+<figure class="author-photo"><img src="assets/author.jpg" alt="Анна Красильникова" loading="lazy"></figure>
+<div class="author-profile">
+<div class="author-label">Разработчик проекта</div>
+<h2 class="author-name" id="author-title">Анна<br>Красильникова<span>.</span></h2>
+<p class="author-role">Product Engineer</p>
+<p class="author-bio">Проектирование, разработка, интеграции и техническое сопровождение мобильного сервиса TrekMe.</p>
+<div class="author-experience"><p>Более 6 лет опыта коммерческой разработки. Работала в крупных компаниях и стартапах, сейчас занимаюсь независимой разработкой продуктов для бизнеса. В работе сочетаю классический инженерный подход и современные AI-инструменты с фокусом на архитектуру, безопасность и качество программных решений.</p></div>
+<div class="author-contacts">
+<h3>Связаться со мной</h3>
+<div class="author-contact-items">
+<a class="author-contact" href="https://t.me/akr6363" target="_blank" rel="noopener noreferrer"><span class="author-contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></svg></span><span class="author-contact-copy"><small>Telegram</small><strong>@akr6363</strong></span></a>
+<a class="author-contact" href="mailto:akr6363@mail.ru"><span class="author-contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="author-contact-copy"><small>Email</small><strong>akr6363@mail.ru</strong></span></a>
+</div>
+</div>
+</div>
+</div>
+<div class="author-footer"><span>Анна Красильникова · 2026</span><a href="../">К проектам</a></div>
+</section>
+</main>
+<a class="to-portfolio" href="../" aria-label="Вернуться к портфолио"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>Портфолио</a>
+<button class="to-top" type="button" aria-label="Наверх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+<script>
+const toTop=document.querySelector('.to-top');
+const toPortfolio=document.querySelector('.to-portfolio');
+const header=document.querySelector('header');
+const syncToTop=()=>{toTop.classList.toggle('is-visible',window.scrollY>80);toPortfolio.classList.toggle('is-visible',window.scrollY>header.offsetHeight)};
+window.addEventListener('scroll',syncToTop,{passive:true});
+toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+syncToTop();
+</script>
+<script>
+// A local image can be placed at the indicated path or loaded into a placeholder for preview.
+const suppliedScreens = new Set(["cover-feed", "cover-trip", "feed", "search", "search-calendar", "profile-values", "profile-user", "trip-route", "trip-activities", "trip-detail", "trip-own", "chat-list", "chat-detail", "privacy", "support", "landing", "admin"]);
+const makeSlot=(key,label,wide=false)=>{
+ const isVideo=key==="search";
+ const assetPath=isVideo?"assets/search-filters.mp4":"assets/"+key+(key==="cover-feed"||key==="cover-trip"||key==="feed"?"-demo.png":suppliedScreens.has(key)?".jpg":".png");
+ const figure=document.createElement('figure');
+ const box=document.createElement('div');
+ box.className=wide?'wide-slot slot'+(key==='landing'?' scroll':''):isVideo?'device full':'device';
+ const slot=wide?box:document.createElement('div');if(!wide){slot.className='screen slot';box.append(slot)}
+ const copy=document.createElement('div');copy.className='slot-copy';
+ const title=document.createElement('span');title.className='slot-name';title.textContent=label;
+ const format=document.createElement('span');format.className='slot-format';format.textContent=assetPath;
+ copy.append(title,format);
+ if(isVideo){
+  const video=document.createElement('video');
+  video.muted=true;video.loop=true;video.autoplay=true;video.playsInline=true;video.setAttribute('playsinline','');video.setAttribute('aria-label',label);video.src=assetPath;
+  video.addEventListener('loadeddata',()=>{slot.classList.add('has-image');video.play().catch(()=>{})});
+  video.addEventListener('error',()=>slot.classList.remove('has-image'));
+  slot.append(video,copy);
+ }else{
+  slot.tabIndex=0;slot.setAttribute('role','button');slot.setAttribute('aria-label','Добавить изображение — '+label);
+  const img=new Image();img.alt=label;img.decoding='async';
+  slot.append(img,copy);
+  const input=document.createElement('input');input.type='file';input.accept='image/*';input.hidden=true;figure.append(input);
+  let previousUrl;
+  function showFile(file){if(!file||!file.type.startsWith('image/'))return;if(previousUrl)URL.revokeObjectURL(previousUrl);previousUrl=URL.createObjectURL(file);img.src=previousUrl}
+  img.addEventListener('load',()=>{slot.classList.add('has-image');if(!wide&&img.naturalHeight/img.naturalWidth<1.7)box.style.aspectRatio='9/19.5'});
+  img.addEventListener('error',()=>slot.classList.remove('has-image'));
+  img.src=assetPath;
+  slot.addEventListener('click',()=>input.click());slot.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click()}});
+  input.addEventListener('change',()=>showFile(input.files[0]));
+  slot.addEventListener('dragover',e=>{e.preventDefault();slot.classList.add('drag')});
+  slot.addEventListener('dragleave',()=>slot.classList.remove('drag'));
+  slot.addEventListener('drop',e=>{e.preventDefault();slot.classList.remove('drag');showFile(e.dataTransfer.files[0])});
+ }
+ if(key==="profile-user"){
+  const chip=document.createElement('span');chip.className='match-chip';
+  chip.innerHTML='Вы похожи<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l1.6 4.9L16.5 9.5l-4.9 1.6L10 16l-1.6-4.9L3.5 9.5l4.9-1.6z"/><path d="M18 13l.9 2.6 2.6.9-2.6.9L18 20l-.9-2.6-2.6-.9 2.6-.9z"/><path d="M18 2l.6 1.7 1.7.6-1.7.6L18 6.6l-.6-1.7-1.7-.6 1.7-.6z"/></svg>';
+  box.append(chip);
+ }
+ const caption=document.createElement('figcaption');caption.className='caption';caption.textContent=label;
+ figure.append(box,caption);return figure;
+};
+document.querySelectorAll('[data-phones],[data-wide]').forEach(el=>{
+ const wide=el.hasAttribute('data-wide'),data=wide?el.dataset.wide:el.dataset.phones;
+ data.split('|').forEach(item=>{let at=item.indexOf(':');el.append(makeSlot(item.slice(0,at),item.slice(at+1),wide))})
+});
+</script>
+</body>
+</html>

@@ -2173,7 +2173,6 @@
                   data-src="assets/crm-order-payment.png" data-label="Оплата заказа с выпуском сертификата">Заказ</button>
               </div>
             <div class="picmat"><img alt="Итоги смены и операции по кассе" src="assets/crm-shift.png"></div>
-            <figcaption><span>Итоги смены и операции по кассе</span></figcaption>
           </figure><button type="button" class="feature" aria-expanded="false" aria-controls="pic-certificates"><svg
               width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
               stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -2183,7 +2182,6 @@
               источник выпуска, ответственный сотрудник и точка погашения.</span></button>
           <figure id="pic-certificates" class="crmshot" hidden>
             <div class="picmat"><img alt="Реестр сертификатов" src="assets/crm-certificates.png"></div>
-            <figcaption><span>Реестр сертификатов</span></figcaption>
           </figure><button type="button" class="feature" aria-expanded="false" aria-controls="pic-products"><svg
               width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
               stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -2197,7 +2195,6 @@
                 data-src="assets/crm-product-edit.png" data-label="Редактирование товара и расходников">Товар</button>
             </div>
             <div class="picmat"><img alt="Каталог студии" src="assets/crm-products.png"></div>
-            <figcaption><span>Каталог студии</span></figcaption>
           </figure><button type="button" class="feature" aria-expanded="false" aria-controls="pic-stock"><svg width="30"
               height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"
               stroke-linecap="round" stroke-linejoin="round">
@@ -2210,7 +2207,6 @@
                   data-label="Остатки по точкам">Остатки</button><button type="button" aria-pressed="false"
                   data-src="assets/crm-movement.png" data-label="Движение материалов">Движение</button></div>
             <div class="picmat"><img alt="Остатки по точкам" src="assets/crm-stock.png"></div>
-            <figcaption><span>Остатки по точкам</span></figcaption>
           </figure><button type="button" class="feature" aria-expanded="false" aria-controls="pic-payroll"><svg
               width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
               stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -2220,7 +2216,6 @@
               кабинетах сотрудников.</span></button>
           <figure id="pic-payroll" class="crmshot" hidden>
             <div class="picmat"><img alt="Ведомость начислений" src="assets/crm-payroll.png"></div>
-            <figcaption><span>Ведомость начислений</span></figcaption>
           </figure><button type="button" class="feature" aria-expanded="false" aria-controls="pic-overview"><svg
               width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
               stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -2230,7 +2225,6 @@
               кассовым операциям.</span></button>
           <figure id="pic-overview" class="crmshot" hidden>
             <div class="picmat"><img alt="Сводка продаж по сети" src="assets/crm-overview.png"></div>
-            <figcaption><span>Сводка продаж по сети</span></figcaption>
           </figure><template id="employee-slots">
             <div id="order" class="panel">
               <div class="slot" data-slot="employee-order">Кабинет сотрудника<br>Оформление заказа</div>
@@ -2332,7 +2326,7 @@
     <section class="case-author" id="author" aria-labelledby="author-title">
       <div class="case-author-inner">
         <figure class="author-photo">
-          <img src="assets/author.jpg" alt="Анна Красильникова" loading="lazy">
+          <img src="assets/author.jpg?v=2" alt="Анна Красильникова" loading="lazy">
         </figure>
         <div class="author-profile">
           <div class="author-label">Разработчик проекта</div>
@@ -2439,7 +2433,6 @@
         const img = shot.querySelector('img');
         img.src = btn.dataset.src;
         img.alt = btn.dataset.label;
-        shot.querySelector('figcaption span').textContent = btn.dataset.label;
       });
     });
 

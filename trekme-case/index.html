@@ -93,12 +93,89 @@ section{padding:var(--space) 0}.eyebrow{font-size:12px;font-weight:700;letter-sp
 #search .phone-grid.two,#publish .phone-grid.two{max-width:564px;margin:0 auto;align-items:start;gap:22px}
 @media(max-width:800px){#search .search-layout,#publish .publish-layout{grid-template-columns:1fr;gap:32px}#search .explain,#publish .explain{max-width:600px;width:100%;margin:0 auto}#search .phone-grid.two,#publish .phone-grid.two{max-width:564px}}
 @media(max-width:650px){#search .phone-grid.two,#publish .phone-grid.two{gap:15px}}
+.header-menu{display:contents}
+.home-link,.burger{display:none}
+.burger{position:relative;flex:none;width:44px;height:44px;margin-right:-10px;padding:0;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.burger span,.burger span:before,.burger span:after{position:absolute;left:11px;width:22px;height:2px;border-radius:2px;background:currentColor}
+.burger span{top:21px}
+.burger span:before,.burger span:after{content:"";left:0}
+.burger span:before{top:-7px}
+.burger span:after{top:7px}
+header.is-open .burger span{background:transparent}
+header.is-open .burger span:before{transform:translateY(7px) rotate(45deg);background:var(--ink)}
+header.is-open .burger span:after{transform:translateY(-7px) rotate(-45deg);background:var(--ink)}
+@media(max-width:920px){
+.burger{display:block}
+.nav nav{display:none}
+.header-menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:4px 31px 16px;background:#fafafaf7;border-bottom:1px solid var(--line)}
+header.is-open .header-menu{display:flex}
+.header-menu nav{display:flex;flex-direction:column;align-items:stretch;gap:0;font-size:18px;color:var(--ink)}
+.header-menu nav a,.header-menu .home-link{padding:13px 0;border-bottom:1px solid var(--line)}
+.header-menu .home-link{display:block;color:#ac4818;border-bottom:0}
+}
+@media(max-width:730px){
+.wrap,#chats .wrap{width:calc(100% - 24px)}
+html{scroll-padding-top:60px}
+.nav{height:56px}
+.header-menu{padding-left:12px;padding-right:12px}
+section,#chats{padding:44px 0}
+.hero{padding-top:28px;padding-bottom:32px}
+.hero-content{grid-template-columns:1fr}
+.hero-phones{width:100%;max-width:420px;margin:0 auto;justify-self:center}
+.hero-phones figure,.hero-phones .device{width:100%;max-width:none}
+.hero-content,.split,.chat-grid,#search .search-layout,#publish .publish-layout{gap:22px}
+.hero h1{font-size:58px}
+.hero h1 small{font-size:26px;margin-top:10px}
+h2,#chats h2,.case-author .author-name{font-size:32px}
+h3,.feature h3,.explain h3,.card h3,.step h3,.sys-card h3,.match h3,.flow .node h3,.sys-services h3,.ops-grid h3,#chats .explain h3,.case-author .author-contacts h3{font-size:22px}
+.eyebrow,#chats .eyebrow{font-size:11px;letter-spacing:.08em;margin-bottom:12px}
+.lead,#chats .lead,.split .lead{font-size:17px;margin-top:12px}
+#product .split{gap:12px}
+#product .split .lead{margin-top:0}
+.head,#chats .head{margin-bottom:20px}
+.search-layout .explain,.publish-layout .explain{margin-top:0}
+.facts{margin-top:22px;padding-top:16px;gap:12px}
+.facts>div{padding-bottom:12px}
+.steps{margin-top:20px}
+.step{padding:16px 0!important}
+.block-list{margin-top:20px}
+.feature{padding:16px 0}
+.phone-grid,.phone-grid.two,#search .phone-grid.two,#publish .phone-grid.two{gap:16px}
+.twin-wide{gap:8px}
+.explain,#chats .explain,.cards{margin-top:20px;gap:8px}
+#search .explain,#publish .explain{margin-top:0;gap:8px}
+.card,.explain>div,#chats .explain>div,.match,.sys-card,.stack>div,.ops-grid article{padding:16px 14px}
+.explain h3,.card h3,.ops-grid h3,.feature h3,.step h3{margin-bottom:8px}
+.match{margin-top:20px}
+.flow{margin:22px 0 18px}
+.sys{margin-top:22px}
+#stack h2{margin-bottom:20px}
+.ops-grid{gap:8px}
+.ops-icon{width:44px;height:44px;border-radius:12px;margin-bottom:12px}
+.ops-icon svg{width:24px;height:24px}
+.ops-grid p{font-size:16px;margin-bottom:14px}
+.status>div{padding:14px 0}
+.case-author{padding:44px 12px}
+.case-author-inner{gap:20px}
+.case-author .author-photo{justify-self:center;max-width:280px}
+.case-author .author-label{margin-bottom:12px}
+.case-author .author-name{font-size:32px}
+.case-author .author-role{margin:10px 0 12px}
+.case-author .author-experience,.case-author .author-contacts{margin-top:18px;padding-top:16px}
+.case-author .author-contacts h3{margin-bottom:12px}
+.author-contact-items{flex-direction:column;align-items:stretch;gap:8px}
+.author-contact{width:100%;max-width:none}
+.author-footer{margin-top:28px;padding-right:0}
+.to-portfolio{left:12px;bottom:12px}
+.to-top{right:12px;bottom:12px}
+.match-chip{right:4%}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="wordmark" href="#top">Trek<span>Me</span></a><nav aria-label="Разделы"><a href="#product">Продукт</a><a href="#search">Поиск</a><a href="#stack">Инженерия</a><a href="#result">Результат</a></nav></div></header>
+<header><div class="wrap nav"><a class="wordmark" href="#top">Trek<span>Me</span></a><button class="burger" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Открыть меню"><span></span></button><div class="header-menu" id="site-menu"><nav aria-label="Разделы"><a href="#product">Продукт</a><a href="#search">Поиск</a><a href="#stack">Инженерия</a><a href="#result">Результат</a><a href="#author">О разработчике</a></nav><a class="home-link" href="../">Портфолио</a></div></div></header>
 <main id="top">
-<section class="hero"><div class="wrap"><div class="hero-content"><div><p class="eyebrow">Кейс разработки · TravelTech / Social</p><h1>Trek<em>Me</em><small>Путешествовать вместе</small></h1><p class="lead">Мобильный сервис для поиска попутчиков и компании для походов, поездок и активного отдыха.</p></div><div class="hero-phones" data-phones="cover-feed:Лента путешествий · демо|cover-trip:Карточка приключения · демо"></div></div><div class="facts"><div><strong>iOS · Android</strong><span>Мобильный клиент</span></div><div><strong>REST API · WebSocket</strong><span>Сервер и чат в реальном времени</span></div><div><strong>Лендинг · Модерация</strong><span>Система вокруг приложения</span></div></div></div></section>
+<section class="hero"><div class="wrap"><div class="hero-content"><div><p class="eyebrow">Кейс разработки · TravelTech / Social</p><h1>Trek<em>Me</em><small>Путешествовать вместе</small></h1><p class="lead">Мобильный сервис для поиска попутчиков и компании для походов, поездок и активного отдыха.</p></div><div class="hero-phones" data-phones="cover-feed:Лента путешествий|cover-trip:Карточка приключения"></div></div><div class="facts"><div><strong>iOS · Android</strong><span>Мобильный клиент</span></div><div><strong>REST API · WebSocket</strong><span>Сервер и чат в реальном времени</span></div><div><strong>Лендинг · Модерация</strong><span>Система вокруг приложения</span></div></div></div></section>
 
 <section id="product"><div class="wrap"><div class="split"><div><p class="eyebrow">Продуктовая задача</p><h2>Компания под конкретное приключение</h2></div><p class="lead">Поиск попутчиков зависит от множества условий — места, времени, формата отдыха и того, насколько людям интересно провести время вместе. TrekMe объединяет публикацию планов, подбор подходящих путешествий и возможность договориться напрямую в чате.</p></div><div class="steps"><div class="step"><h3>Заполнить профиль</h3><p>Интересы, ценности и информация о себе.</p></div><div class="step"><h3>Найти приключение</h3><p>Лента, поиск по маршруту и планы поблизости.</p></div><div class="step"><h3>Познакомиться</h3><p>Карточка путешествия и профиль автора.</p></div><div class="step"><h3>Договориться</h3><p>Переписка в контексте выбранной поездки.</p></div></div></div></section>
 
@@ -131,6 +208,18 @@ section{padding:var(--space) 0}.eyebrow{font-size:12px;font-weight:700;letter-sp
 @media(max-width:920px) { #chats .wrap { width:calc(100% - 62px); } #chats .phone-grid { gap:20px; } }
 @media(max-width:800px) { #chats .explain { grid-template-columns:1fr; } }
 @media(max-width:650px) { #chats .wrap { width:calc(100% - 36px); } #chats .head { margin-bottom:30px; } #chats .phone-grid { grid-template-columns:1fr; gap:25px; justify-items:center; } #chats .phone-grid>figure { width:100%; max-width:240px; } #chats .device { padding:4px; border-radius:21px; } #chats .screen { border-radius:16px; } #chats .caption { margin-top:9px; } #chats .explain { gap:12px; } #chats .explain>div { padding:20px; } }
+@media(max-width:730px){
+#chats{padding:44px 0}
+#chats .wrap{width:calc(100% - 24px)}
+#chats .head{margin-bottom:20px}
+#chats .eyebrow{font-size:11px;letter-spacing:.08em;margin-bottom:12px}
+#chats h2{font-size:32px}
+#chats .lead{font-size:17px;margin-top:12px}
+#chats .phone-grid{gap:16px}
+#chats .explain{margin-top:20px;gap:8px}
+#chats .explain>div{padding:16px 14px}
+#chats .explain h3{font-size:22px;margin-bottom:8px}
+}
 </style>
 
 <section class="section-soft" id="chats">
@@ -150,17 +239,17 @@ section{padding:var(--space) 0}.eyebrow{font-size:12px;font-weight:700;letter-sp
   </figure>
   <figure>
     <div class="device">
-<div class="screen has-image"><img src="assets/chat-detail-demo.png" alt="Переписка · демо" loading="lazy" width="591" height="1280">
+<div class="screen has-image"><img src="assets/chat-detail-demo.png" alt="Переписка" loading="lazy" width="591" height="1280">
 </div>
 </div>
-    <figcaption class="caption">Переписка · демо</figcaption>
+    <figcaption class="caption">Переписка</figcaption>
   </figure>
   <figure>
     <div class="device">
-<div class="screen has-image"><img src="assets/privacy-demo.png" alt="Блокировка и жалоба · демо" loading="lazy" width="591" height="1280">
+<div class="screen has-image"><img src="assets/privacy-demo.png" alt="Блокировка и жалоба" loading="lazy" width="591" height="1280">
 </div>
 </div>
-    <figcaption class="caption">Блокировка и жалоба · демо</figcaption>
+    <figcaption class="caption">Блокировка и жалоба</figcaption>
   </figure>
 </div>
 <div class="explain">
@@ -216,6 +305,13 @@ const syncToTop=()=>{toTop.classList.toggle('is-visible',window.scrollY>80);toPo
 window.addEventListener('scroll',syncToTop,{passive:true});
 toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 syncToTop();
+const burger=header.querySelector('.burger');
+const setMenu=open=>{header.classList.toggle('is-open',open);burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'Закрыть меню':'Открыть меню')};
+burger.addEventListener('click',()=>setMenu(!header.classList.contains('is-open')));
+header.querySelectorAll('.header-menu a').forEach(link=>link.addEventListener('click',()=>setMenu(false)));
+document.addEventListener('click',e=>{if(!header.contains(e.target))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+matchMedia('(min-width:921px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
 </script>
 <script>
 // A local image can be placed at the indicated path or loaded into a placeholder for preview.

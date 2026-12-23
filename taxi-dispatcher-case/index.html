@@ -27,10 +27,82 @@
 @media(max-width:720px){.author{grid-template-columns:1fr;gap:22px}.author img{max-width:300px}.author-section{padding:45px 0 55px}}
 @media(max-width:450px){.author-contact-items{flex-direction:column;align-items:flex-start}.author-contact{max-width:100%}}
 @media(prefers-reduced-motion:reduce){.to-portfolio,.to-top{transition:none}}
+@media(max-width:730px){
+.wrap{width:calc(100% - 24px)}
+html{scroll-padding-top:60px}
+.nav{height:56px}
+section{padding:44px 0}
+.hero{padding:36px 0 32px;overflow:hidden}
+.cover-art{width:100%;max-width:100%;margin:0}
+.cover-card{left:0;width:42%;top:56%}
+.cover-order{left:2%;width:46%}
+.cover-map{left:4%;width:78%}
+.cover-phone{right:0;height:92%}
+.hero-grid,.split,.dispatch-grid,.mobile-layout,.result-grid{gap:22px}
+.hero h1,.hero-copy h1{font-size:46px}
+h2{font-size:36px}
+h3,.feature-cards h3,.panel h3,.qrow h3,.status-list h3,.tech h3{font-size:23px}
+.copy-block h3{font-size:26px}
+.history-view h3{font-size:28px;margin-bottom:10px}
+.data-card h3{font-size:30px}
+.hero-copy p{font-size:17px;margin-top:16px}
+.eyebrow{font-size:11px;letter-spacing:.08em;margin-bottom:12px}
+.hero .eyebrow{font-size:10px;letter-spacing:.04em;margin-bottom:10px}
+.head{margin-bottom:20px}
+.lead{font-size:17px;margin-top:12px}
+.split .lead+.lead{margin-top:12px}
+.facts{margin-top:22px;padding-top:16px;gap:12px}
+.facts>div{padding-bottom:10px}
+.product-list>div{padding:16px 0}
+.screen-feature{margin-top:18px}
+.feature-cards,.dispatch-section .feature-cards{gap:18px;margin-top:22px}
+.feature-cards article{padding-top:16px}
+.history-view{margin-top:28px;padding-top:22px;gap:18px}
+.phone-gallery{gap:20px;margin-top:22px}
+.mobile-notes{margin-top:22px}
+.architecture{gap:12px;margin:20px 0}
+.data-card,.panel,.queue-card{padding:16px 14px}
+.tech article{padding:18px 14px}
+.status-list>div{padding:14px 0}
+.author-section{padding:44px 0}
+.author{gap:20px}
+.author img{max-width:280px;justify-self:center}
+.author h2{font-size:36px}
+.author-role{font-size:18px;margin:10px 0 14px}
+.author-description{font-size:17px}
+.author-experience,.author-contacts{margin-top:18px;padding-top:16px}
+.author-contact-items{flex-direction:column;align-items:stretch;gap:10px}
+.author-contact{width:100%;max-width:none}
+.foot{padding:20px 0}
+.to-portfolio{left:12px;bottom:12px}
+.to-top{right:12px;bottom:12px}
+}
+.header-menu{display:contents}
+.home-link{display:none}
+.burger{display:none;position:relative;flex:none;width:44px;height:44px;margin-right:-10px;padding:0;border:0;background:transparent;color:#f5f8f4;cursor:pointer}
+.burger span,.burger span:before,.burger span:after{position:absolute;left:11px;width:22px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s,background .2s}
+.burger span{top:21px}
+.burger span:before,.burger span:after{content:"";left:0}
+.burger span:before{top:-7px}
+.burger span:after{top:7px}
+.header.is-open .burger span{background:transparent}
+.header.is-open .burger span:before{transform:translateY(7px) rotate(45deg);background:#f5f8f4}
+.header.is-open .burger span:after{transform:translateY(-7px) rotate(-45deg);background:#f5f8f4}
+@media(max-width:960px){
+.burger{display:block}
+.header-menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:4px 32px 16px;background:#102027f7;border-bottom:1px solid #ffffff20;box-shadow:0 18px 32px #0000004d}
+.header.is-open .header-menu{display:flex}
+.header-menu .links{display:flex;flex-direction:column;align-items:stretch;gap:0;font-size:18px;color:#f5f8f4}
+.header-menu .links a,.header-menu .home-link{padding:13px 0;border-bottom:1px solid #ffffff1f}
+.header-menu .home-link{display:block;font-size:18px;color:var(--lime);border-bottom:0}
+.header-menu .links a:hover,.header-menu .home-link:hover{color:var(--lime)}
+}
+@media(max-width:760px){.header-menu{padding-left:18px;padding-right:18px}}
+@media(max-width:730px){.header-menu{padding-left:12px;padding-right:12px}}
 </style>
 </head>
 <body id="top">
-<header class="header"><div class="wrap nav"><a class="brand" href="#top">Такси <b>«Плюс»</b></a><nav class="links" aria-label="Навигация по кейсу"><a href="#product">Задача</a><a href="#workbench">Диспетчер</a><a href="#driver">Водитель</a><a href="#passenger">Пассажир</a><a href="#architecture">Архитектура</a><a href="#result">Результат</a><a href="#author">О разработчике</a></nav></div></header>
+<header class="header"><div class="wrap nav"><a class="brand" href="#top">Такси <b>«Плюс»</b></a><button class="burger" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Открыть меню"><span></span></button><div class="header-menu" id="site-menu"><nav class="links" aria-label="Навигация по кейсу"><a href="#product">Задача</a><a href="#workbench">Диспетчер</a><a href="#driver">Водитель</a><a href="#passenger">Пассажир</a><a href="#architecture">Архитектура</a><a href="#result">Результат</a><a href="#author">О разработчике</a></nav><a class="home-link" href="../">Портфолио</a></div></div></header>
 <main>
 <section class="hero">
 <div class="wrap"><div class="hero-grid"><div class="hero-copy"><p class="eyebrow">B2B / B2C · Транспорт и логистика</p><h1>Цифровая диспетчерская <em>для службы такси</em></h1><p>Одна система для заказов по телефону и через приложение, автоматического расчёта стоимости и распределения машин с сохранением контроля диспетчера.</p></div><div class="cover-art" aria-label="Фрагменты диспетчерской системы и мобильное приложение"><div class="cover-map"><img src="assets/hero-map.webp?v=3" alt="Фрагмент карты диспетчера"></div><div class="cover-order"><img src="assets/hero-order.webp?v=2" alt="Карточка заказа"></div><div class="cover-card"><img src="assets/hero-candidates.webp?v=3" alt="Приложение водителя: новая заявка"></div><div class="cover-phone"><img src="assets/passenger-assigned.webp" alt="Приложение пассажира: водитель назначен"></div></div></div>
@@ -53,6 +125,13 @@
 const toTop=document.querySelector('.to-top'),toPortfolio=document.querySelector('.to-portfolio'),header=document.querySelector('.header');
 const syncFloating=()=>{toTop.classList.toggle('is-visible',scrollY>80);toPortfolio.classList.toggle('is-visible',scrollY>header.offsetHeight)};
 addEventListener('scroll',syncFloating,{passive:true});toTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));syncFloating();
+const burger=header.querySelector('.burger');
+const setMenu=open=>{header.classList.toggle('is-open',open);burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'Закрыть меню':'Открыть меню')};
+burger.addEventListener('click',()=>setMenu(!header.classList.contains('is-open')));
+header.querySelectorAll('.header-menu a').forEach(link=>link.addEventListener('click',()=>setMenu(false)));
+document.addEventListener('click',e=>{if(!header.contains(e.target))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+matchMedia('(min-width:961px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
 </script>
 </body>
 </html>

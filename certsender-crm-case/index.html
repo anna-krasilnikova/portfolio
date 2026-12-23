@@ -1989,12 +1989,293 @@
         transition: none
       }
     }
+
+    .header-menu {
+      display: contents
+    }
+
+    .home-link,
+    .burger {
+      display: none
+    }
+
+    .burger {
+      position: relative;
+      flex: none;
+      width: 44px;
+      height: 44px;
+      margin-right: -10px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #fff;
+      cursor: pointer
+    }
+
+    .burger span,
+    .burger span:before,
+    .burger span:after {
+      position: absolute;
+      left: 11px;
+      width: 22px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor
+    }
+
+    .burger span {
+      top: 21px
+    }
+
+    .burger span:before,
+    .burger span:after {
+      content: "";
+      left: 0
+    }
+
+    .burger span:before {
+      top: -7px
+    }
+
+    .burger span:after {
+      top: 7px
+    }
+
+    header.is-open .burger span {
+      background: transparent
+    }
+
+    header.is-open .burger span:before {
+      transform: translateY(7px) rotate(45deg);
+      background: #fff
+    }
+
+    header.is-open .burger span:after {
+      transform: translateY(-7px) rotate(-45deg);
+      background: #fff
+    }
+
+    @media(max-width:900px) {
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 30
+      }
+
+      .burger {
+        display: block
+      }
+
+      .header-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        padding: 4px 6vw 16px;
+        background: #091c35f7;
+        border-bottom: 1px solid #ffffff20
+      }
+
+      header.is-open .header-menu {
+        display: flex
+      }
+
+      .header-menu nav {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        font-size: 18px
+      }
+
+      .header-menu nav a,
+      .header-menu .home-link {
+        padding: 13px 0;
+        border-bottom: 1px solid #ffffff1f;
+        color: #fff
+      }
+
+      .header-menu .home-link {
+        display: block;
+        color: #a5dcf7;
+        border-bottom: 0
+      }
+    }
+
+    @media(max-width:730px) {
+      header,
+      section,
+      footer,
+      #engineering,
+      #stages,
+      .case-author {
+        padding-inline: 12px
+      }
+
+      .header-menu {
+        padding-left: 12px;
+        padding-right: 12px
+      }
+
+      header {
+        height: 56px
+      }
+
+      section,
+      #engineering,
+      #stages,
+      .case-author {
+        padding-block: 44px
+      }
+
+      #flow,
+      .chapter {
+        padding-block: 44px
+      }
+
+      .cover {
+        padding-top: 28px;
+        padding-bottom: 36px
+      }
+
+      h1,
+      .cover h1 {
+        font-size: 40px
+      }
+
+      h2,
+      #engineering h2,
+      #stages h2 {
+        font-size: 32px
+      }
+
+      h3,
+      #stages h3 {
+        font-size: 22px
+      }
+
+      .intro {
+        font-size: 18px
+      }
+
+      .tag,
+      #engineering .tag {
+        margin-bottom: 12px
+      }
+
+      p {
+        margin-top: 14px
+      }
+
+      .space {
+        margin-top: 22px
+      }
+
+      .split,
+      .pair,
+      .row,
+      .crm .chapter .pair {
+        gap: 22px
+      }
+
+      .pair {
+        gap: 28px
+      }
+
+      .mail,
+      .samples .mail,
+      .calc,
+      .feature,
+      #engineering .solutions article {
+        padding: 16px 14px
+      }
+
+      .screen {
+        padding: 8px
+      }
+
+      .picmat {
+        width: calc(100% + 24px);
+        margin-left: -12px;
+        margin-right: -12px;
+        padding: 10px 12px;
+        background: #d9ebe5;
+        border-radius: 0
+      }
+
+      .picmat img {
+        border-radius: 10px
+      }
+
+      .crmshot>.stocktabs {
+        width: 100%;
+        font-size: 16px;
+        margin-bottom: 12px
+      }
+
+      .stocktabs button {
+        flex: 1;
+        padding: 12px 10px;
+        font-size: 16px
+      }
+
+      .slot {
+        padding: 16px 14px
+      }
+
+      .row {
+        padding: 18px 0
+      }
+
+      #stages .stage-track {
+        margin-top: 22px
+      }
+
+      #stages article {
+        padding: 0 0 22px 18px
+      }
+
+      #engineering .solution-set {
+        margin-top: 24px
+      }
+
+      .case-author .author-photo {
+        justify-self: center
+      }
+
+      .author-contact-items {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px
+      }
+
+      .author-contact {
+        width: 100%;
+        max-width: none
+      }
+
+      .to-portfolio {
+        left: 12px;
+        bottom: 12px
+      }
+
+      .to-top {
+        right: 12px;
+        bottom: 12px
+      }
+    }
   </style>
 </head>
 
 <body id="top">
   <header><b>CertSender<span>.</span> CRM</b>
-    <nav><a href="#flow">SaaS</a><a href="#operations">CRM</a><!-- <a href="#engineering">Решения</a> --><a href="#tech">Технологии</a><a href="#result">Результат</a><a href="#author">О разработчике</a></nav>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Открыть меню"><span></span></button>
+    <div class="header-menu" id="site-menu">
+      <nav><a href="#flow">SaaS</a><a href="#operations">CRM</a><!-- <a href="#engineering">Решения</a> --><a href="#tech">Технологии</a><a href="#result">Результат</a><a href="#author">О разработчике</a></nav>
+      <a class="home-link" href="../">Портфолио</a>
+    </div>
   </header>
   <main>
     <section class="cover night split">
@@ -2446,6 +2727,18 @@
     window.addEventListener('scroll', syncToTop, { passive: true });
     toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     syncToTop();
+
+    const burger = header.querySelector('.burger');
+    const setMenu = open => {
+      header.classList.toggle('is-open', open);
+      burger.setAttribute('aria-expanded', open);
+      burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    };
+    burger.addEventListener('click', () => setMenu(!header.classList.contains('is-open')));
+    header.querySelectorAll('.header-menu a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('click', e => { if (!header.contains(e.target)) setMenu(false) });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false) });
+    matchMedia('(min-width:901px)').addEventListener('change', e => { if (e.matches) setMenu(false) });
   </script>
 </body>
 
